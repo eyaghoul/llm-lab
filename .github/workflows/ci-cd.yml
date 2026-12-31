@@ -30,6 +30,8 @@ jobs:
           aws ecr get-login-password | docker login --username AWS --password-stdin $REGISTRE
           docker build -t $IMAGE --build-arg APP_VERSION=${GITHUB_SHA::7} app
           docker push $IMAGE
+          docker tag $IMAGE $REGISTRE/llm-app:v1
+          docker push $REGISTRE/llm-app:v1
           echo "IMAGE=$IMAGE" >> $GITHUB_ENV
       - name: Déployer la nouvelle version
         run: |
