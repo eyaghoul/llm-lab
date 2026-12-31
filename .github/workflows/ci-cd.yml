@@ -28,7 +28,7 @@ jobs:
           REGISTRE=$COMPTE.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
           IMAGE=$REGISTRE/llm-app:${GITHUB_SHA::7}
           aws ecr get-login-password | docker login --username AWS --password-stdin $REGISTRE
-          docker build -t $IMAGE --build-arg APP_VERSION=${GITHUB_SHA::7} app
+          docker build -t $IMAGE --build-arg APP_VERSION=v1 app
           docker push $IMAGE
           docker tag $IMAGE $REGISTRE/llm-app:v1
           docker push $REGISTRE/llm-app:v1
