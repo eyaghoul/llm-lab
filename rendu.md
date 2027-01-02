@@ -76,3 +76,20 @@ Après chaque bascule v1/v2 :
 - Vérifie l'identifiant du modèle affiché dans l'en-tête et sous la réponse.
 
 Ce délai est donc un temps de stabilisation, pas une étape supplémentaire à exécuter.
+## Bonus B — Déploiement du modèle v2
+
+### 1. Empreinte SHA-256
+
+MODEL_SHA256=72e35a3f20d27f5bf500fc84bac8b3fa82b147933c215238aa55964a5cfb3f63
+### 2. Date de dépôt du modèle dans S3
+
+Capture d’écran de la commande `aws s3api list-object-versions` exécutée dans CloudShell.
+
+### 3. Déploiement du modèle
+
+Capture d’écran de l’étape « Déployer le modèle » du pipeline de la partie 7, montrant :
+`/opt/llm/.modele-en-cours.gguf: OK`
+
+### 4. Vérification de l’application
+
+Capture d’écran de l’interface répondant à une question sur mon sujet, avec `NOM:v2` visible dans l’en-tête.
